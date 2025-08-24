@@ -1,5 +1,6 @@
 import streamlit as st
-
+NEWS_DATA_API_KEY = st.secrets.get("NEWS_DATA_API_KEY")
+GNEWS_API_KEY = st.secrets.get("GNEWS_API_KEY")
 st.set_page_config(page_title="ESG Intelligence Dashboard", layout="wide")
 
 if 'page' not in st.session_state:
@@ -608,7 +609,7 @@ def afficher_page_analyse():
         return articles
 
     def fetch_newsdata_articles(company):
-        api_key = "pub_66b5dfd56cb74739980b47100d87dc6c"
+        api_key = NEWS_DATA_API_KEY
         results = []
         for lang in ["fr", "en"]:
             url = f"https://newsdata.io/api/1/news?apikey={api_key}&q={company}&language={lang}"
@@ -625,7 +626,7 @@ def afficher_page_analyse():
         return results
 
     def fetch_gnews_articles(company):
-        api_key = "57a989a879d340ea00af28a4895e12cb"
+        api_key = GNEWS_API_KEY
         results = []
         for lang in ["fr", "en"]:
             url = f"https://gnews.io/api/v4/search?q={company}&lang={lang}&max=10&token={api_key}"
@@ -1179,5 +1180,6 @@ if st.session_state.page == 'accueil':
     afficher_page_accueil()
 elif st.session_state.page == 'analyse':
     afficher_page_analyse()
+
 
 
